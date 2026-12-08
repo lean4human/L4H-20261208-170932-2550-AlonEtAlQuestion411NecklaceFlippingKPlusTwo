@@ -24,6 +24,30 @@
           "value": "原文的下界例说明某些项链至少需要这么多刀。本问考察这一刀数能否保证存在一条与珠子估值无关的翻转序列。由引理 4.1，对每种非负估值，序列中都有一个公平且移去至多一颗珠子即可消除嫉妒的二分，所选二分可以随估值而变。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty necklace has one row with zero cuts. Nonempty necklaces with one colour and necklaces whose colours occur exactly twice remain in scope. Both endpoints are included.",
+        "correspondence": {
+          "conclusion": "There exists a schedule of same-colour exchanges between the shares, flipping each bead once, whose fair rows all have at most k + 2 cuts.",
+          "correspondence": "A flipping sequence supplies the ordered pairs and their initial sides, which give exactly the Lean bijection. Conversely that bijection gives the initial bisection and the exchanges in order. Each same-colour pair balances every row. The filtered adjacent gaps count exactly the cuts of each row.",
+          "definitions": "Definition 1.1 counts consecutive beads assigned to different bundles. Section 4.1 defines a flipping sequence. Section 4.3 defines cut(N) by minimizing a common cut bound over fair flipping sequences.",
+          "hypotheses": "Beads form a finite open necklace with k represented colours. Each colour occurs an even number of times so the total length is even.",
+          "reviewer": "site-review-aJ5gOs2jXk3Hdr9VmDLz9qir-1UEGgZxbbbZIDqM3dA",
+          "scope": "This formalizes the fixed bound in the first part of Question 4.11. The second part quantifies over an absolute overhead. Conjecture 4.13 concerns complement walks with budget k + 1. The other questions in §6 consider valuations, more thieves, or algorithms.",
+          "source_statement": "Question 4.11 first part, §4.6 p. 15 of arXiv:2612.09956v1, asks whether cut(N) is at most k + 2 for every necklace with k colours."
+        },
+        "dependencies": "The source definitions are Definition 1.1 and §§4.1 and 4.3. The Lean target uses finite sets, finite index types, Boolean negation and arithmetic. The pinned TrureTuring walk result is related literature beyond the definition of this target.",
+        "domains": "The positions use Fin (2 * m) with its usual order, present colours use Fin k, sides use Bool and the exchange steps and rows use Fin m and Fin (m + 1), respectively.",
+        "evidence": {
+          "audit_sha256": "144f0aa6479f298f29b5b95937bd3b2ae65e2a96ee4e96e2b8f5d56fed5e385a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f5daca4ab40ae3c486f203f3a825249bc1a7b3514c590a41f855bdd2a46af6d"
+        },
+        "nonvacuity": "Every admissible necklace has same-colour matchings because each fibre is even. The extra constraint is that a single choice of order and initial sides meets the budget throughout. The ten-bead necklace of Proposition 4.9 requires all four permitted cuts.",
+        "preparer": "site-publication-1a0046de3d8430eb10f731f89efb9c863e998ba3",
+        "reviewer": "site-review-aJ5gOs2jXk3Hdr9VmDLz9qir-1UEGgZxbbbZIDqM3dA",
+        "source_sha256": "b52d2cf7e705b9f43079a838cf473b66d9d7875fee335ed1f23e1fd888149007",
+        "target_digest": "d923de48f7ef4a4d3f940e73bc584281061eb5dea92abfb7cc9509045e236905"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -37,7 +61,7 @@
         "revision": "1a0046de3d8430eb10f731f89efb9c863e998ba3",
         "sha256": "b52d2cf7e705b9f43079a838cf473b66d9d7875fee335ed1f23e1fd888149007"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d923de48f7ef4a4d3f940e73bc584281061eb5dea92abfb7cc9509045e236905"
     }
   }

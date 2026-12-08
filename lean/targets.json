@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-170932-2550-AlonEtAlQuestion411NecklaceFlippingKPlusTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite open necklace $N$ with $k$ colours, each occurring an even number of times, is there a flipping sequence of fair bisections in which every bisection uses at most $k+2$ cuts? The sequence starts at some fair bisection $(A,B)$ and ends at $(B,A)$. At each step it exchanges two beads of the same colour from opposite shares, and every bead changes shares exactly once in the whole sequence. Equivalently, does every such necklace satisfy $\\operatorname{cut}(N)\\leq k+2$?",
+          "title": "Alon–Grabarz–Grytczuk–Więcławska Question 4.11 on fair necklace flipping sequences with at most k+2 cuts",
+          "value": "This asks whether the cut bound required by some necklaces suffices for a single sequence of bisections chosen independently of bead values. Lemma 4.1 gives a fair bisection on that sequence which is envy-free up to one bead for each nonnegative valuation, with the bisection allowed to depend on the valuation."
+        },
+        "zh": {
+          "statement": "对每条恰有 $k$ 种颜色、每种颜色的珠子数均为偶数的有限开口项链 $N$，是否存在一个由公平二分组成的翻转序列，使其中每次二分至多切 $k+2$ 刀？序列从某个公平二分 $(A,B)$ 开始，以 $(B,A)$ 结束。每一步交换分属两份的两颗同色珠子，且每颗珠子在整个序列中恰好换边一次。等价地，每条这样的项链是否都满足 $\\operatorname{cut}(N)\\leq k+2$？",
+          "title": "Alon、Grabarz、Grytczuk 与 Więcławska 关于公平二分翻转序列的 k+2 刀问题（问题 4.11 第一问）",
+          "value": "原文的下界例说明某些项链至少需要这么多刀。本问考察这一刀数能否保证存在一条与珠子估值无关的翻转序列。由引理 4.1，对每种非负估值，序列中都有一个公平且移去至多一颗珠子即可消除嫉妒的二分，所选二分可以随估值而变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Zuzanna Grabarz",
+          "Jarosław Grytczuk",
+          "Marta Więcławska"
+        ],
+        "locator": "Question 4.11, first question (§4.6, printed and PDF p. 15)",
+        "path": "README.md",
+        "prior_credit": "Alon, Grabarz, Grytczuk and Więcławska give flipping sequences with at most two cuts for one colour (Corollary 4.2) and at most k+1 cuts when each colour occurs exactly twice (Theorem 4.7). Propositions 4.9–4.10 give necklaces requiring at least k+2 cuts for every k ≥ 2. Section 4.6 reports finite experiments. TrureTuring proves the related walk statement of Conjecture 4.13, where a bead may be exchanged repeatedly. A general resolution of the first question was not identified in the sources checked.",
+        "revision": "1a0046de3d8430eb10f731f89efb9c863e998ba3",
+        "sha256": "b52d2cf7e705b9f43079a838cf473b66d9d7875fee335ed1f23e1fd888149007"
+      },
+      "state": "preparing",
+      "target_digest": "d923de48f7ef4a4d3f940e73bc584281061eb5dea92abfb7cc9509045e236905"
+    }
+  }
 }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For the empty necklace the assumptions force k = m = 0. A positive k with m = 0 fails surjectivity. A positive m with k = 0 admits no colouring.",
+      "clause": "necklace-domain",
+      "conclusion": "The schedule and its cut bound are required for each admissible colouring. Summing the even colour multiplicities yields a total length of the form 2m.",
+      "definitions": "Fin (2 * m) gives the linear bead order and Fin k labels the colours. Filtering all positions by a given label counts that fibre.",
+      "dependencies": "The open linear order comes from §1.1. Definition 1.1 and §4.3 supply the colour-wise fairness and even multiplicity conditions.",
+      "hypotheses": "Surjectivity counts precisely the colours that actually occur. Even size of each colour fibre expresses the divisibility condition of §4.3.",
+      "nonvacuity": "For each positive k, a necklace made from k pairs of distinct colours satisfies both the surjectivity and parity hypotheses, as do examples with larger even fibres.",
+      "quantifiers": "The proposition ranges over every number k of present colours, every half-length m and every colouring of those positions.",
+      "scope_and_credit": "Alon, Grabarz, Grytczuk and Więcławska ask the first part of Question 4.11 for every necklace with k colours. The valuation enters the application in Lemma 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 there is an empty matching. At m = 1 with the two beads of one colour, the sole pair exchanges and reverses the shares.",
+      "clause": "ordered-exchange-pairs",
+      "conclusion": "The pairs partition the positions, so each bead exchanges once. Since a pair has the same colour and is split between the sides before and after its exchange, all rows are fair.",
+      "definitions": "The bijection sends an exchange step and an initial side to a single bead. Each pair contains one bead from each initial share.",
+      "dependencies": "Section 4.1 defines a flipping sequence via enumerations of the two shares. Section 4.3 proves that starting from a fair bisection, all rows are fair exactly when all pairs are monochromatic.",
+      "hypotheses": "The pair colour equality is imposed at every step. Injectivity gives two distinct beads at each step and surjectivity accounts for every bead.",
+      "nonvacuity": "Even colour multiplicities allow an initial pairing within each colour and any ordering of the pairs. The cut bound is the additional requirement on that ordering and the shares.",
+      "quantifiers": "For each admissible necklace one ordered matching is chosen. The colour equality is checked for every one of the m ordered pairs.",
+      "scope_and_credit": "The paper's §4.1 flipping sequence determines this bijection by ordering its pairs and recording their initial sides. The guarantee in Conjecture 4.13 allows repeated exchanges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty matching there is one row and it equals its complement. For a nonempty matching the row at index m negates the side of every bead.",
+      "clause": "rows-and-endpoints",
+      "conclusion": "From row t to row t + 1 precisely the pair indexed by t changes sides. Row 0 has the initial shares and row m has their complements.",
+      "definitions": "The inverse matching identifies a bead's unique exchange step and initial side. Its row side is the Boolean negation of the initial side precisely after that step.",
+      "dependencies": "The displayed sets A_i and B_i in §4.1 place the first i pairs on their switched sides and leave the remaining pairs on their original sides.",
+      "hypotheses": "The row assignment comes from the same bijection in every row, with the pair of step t retaining its opposite initial sides up to row t.",
+      "nonvacuity": "The two-bead input gives two rows and a single exchange. With any admissible colouring each same-colour pair contributes one bead to each side at every row.",
+      "quantifiers": "The row index t runs through Fin (m + 1), so it covers the initial row, all intermediate rows and the final row.",
+      "scope_and_credit": "The row construction formalizes Alon, Grabarz, Grytczuk and Więcławska's ordered bisections, including both endpoints, across all m + 1 rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty necklace has zero adjacent gaps and zero cuts. Both endpoint rows have the same cut count since complementing every side preserves a change.",
+      "clause": "cut-bound",
+      "conclusion": "The minimum over feasible sequences of their largest row cut counts is at most k + 2 exactly when some sequence satisfies this row-wise inclusive bound.",
+      "definitions": "The cut count filters the positions in Fin (n - 1) where adjacent beads have different Boolean sides. Each such gap contributes one cut.",
+      "dependencies": "Definition 1.1 defines cuts as adjacent membership changes. Section 4.3 defines cut(N) as the least feasible row bound, and §4.6 Question 4.11 specifies k + 2.",
+      "hypotheses": "The adjacency order is the order of the positions in the open necklace. The two end beads are joined by no extra gap across the ends.",
+      "nonvacuity": "The two-bead fair bisection uses one cut in each row. The paper's ten-bead instance attains four cuts for two colours.",
+      "quantifiers": "The same k + 2 bound must hold for every row of the particular schedule chosen after the necklace is given.",
+      "scope_and_credit": "The bound comes from the first part of Question 4.11. Its second part quantifies over a single absolute overhead C. Propositions 4.9 and 4.10 establish sharpness examples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f5daca4ab40ae3c486f203f3a825249bc1a7b3514c590a41f855bdd2a46af6d",
+  "repository": "lean4human/L4H-20261208-170932-2550-AlonEtAlQuestion411NecklaceFlippingKPlusTwo",
+  "reviewer_operation": "site-review-aJ5gOs2jXk3Hdr9VmDLz9qir-1UEGgZxbbbZIDqM3dA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "For the first question, the even colour counts imply even total length. Restricting to the present colours assigns the claimed k exactly. Any fair flipping sequence determines a bijection between the bead positions and the pairs of an exchange number and an initial side. Conversely, each marked pair has the same colour, so before and after its switch each side receives exactly one bead of that colour. Every bead lies in a unique pair and changes sides exactly once. At row t exactly the pairs numbered below t have switched. Adjacent changes in these rows give Definition 1.1's cut number, and every row including both endpoints meets k + 2. This is equivalent to the minimum in §4.3 satisfying the bound in the first sentence of Question 4.11.",
+  "source_digest": "b52d2cf7e705b9f43079a838cf473b66d9d7875fee335ed1f23e1fd888149007",
+  "target_id": "proposition"
+}

@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite open necklace $N$ with $k$ colours, each occurring an even number of times",
+      "id": "necklace-domain",
+      "lean_fragment": "∀ (k m : ℕ) (colour : Fin (2 * m) → Fin k),\n    Function.Surjective colour →\n    (∀ c : Fin k, Even ((Finset.univ.filter fun bead => colour bead = c).card)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each step it exchanges two beads of the same colour from opposite shares, and every bead changes shares exactly once in the whole sequence.",
+      "id": "ordered-exchange-pairs",
+      "lean_fragment": "∃ schedule : Fin m × Bool ≃ Fin (2 * m),\n      (∀ step : Fin m, colour (schedule (step, false)) = colour (schedule (step, true)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at some fair bisection $(A,B)$ and ends at $(B,A)$.",
+      "id": "rows-and-endpoints",
+      "lean_fragment": "if step.val < t.val then !initialSide else initialSide",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does every such necklace satisfy $\\operatorname{cut}(N)\\leq k+2$?",
+      "id": "cut-bound",
+      "lean_fragment": "∀ t : Fin (m + 1), necklaceFlippingCutCount (necklaceFlippingSide schedule t) ≤ k + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1a0046de3d8430eb10f731f89efb9c863e998ba3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target quantifies over the colourings of all finite open necklaces with even colour counts and encodes the desired sequence as an ordered matching of like-coloured beads from opposite shares.",
+      "credit": "Noga Alon, Zuzanna Grabarz, Jarosław Grytczuk and Marta Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, §4.6, p. 15, Question 4.11 first part, submitted 6 December 2026. Their Corollary 4.2 and Theorem 4.7 give special cases and Propositions 4.9 and 4.10 give lower-bound examples. TrureTuring's complement-walk theorem answers Conjecture 4.13.",
+      "motivation": "The authors ask whether the k + 2 cuts required by some necklaces suffice for a fair flipping sequence chosen independently of bead valuations.",
+      "statement": "For every finite open necklace $N$ with $k$ colours, each occurring an even number of times, is there a flipping sequence of fair bisections in which every bisection uses at most $k+2$ cuts? The sequence starts at some fair bisection $(A,B)$ and ends at $(B,A)$. At each step it exchanges two beads of the same colour from opposite shares, and every bead changes shares exactly once in the whole sequence. Equivalently, does every such necklace satisfy $\\operatorname{cut}(N)\\leq k+2$?",
+      "title": "Alon–Grabarz–Grytczuk–Więcławska Question 4.11 on fair necklace flipping sequences with at most k+2 cuts"
+    },
+    "zh": {
+      "contribution": "Lean 对每种颜色出现偶数次的有限开口项链量化，用一组具有交换顺序和起始份标记的同色配对表示原文的翻转序列，要求每行切割数至多为 k + 2。",
+      "credit": "Noga Alon、Zuzanna Grabarz、Jarosław Grytczuk 和 Marta Więcławska 于 2026 年 12 月 6 日提交的论文 arXiv:2612.09956v1 在第 4.6 节第 15 页提出问题 4.11 第一问。推论 4.2 和定理 4.7 给出特例，命题 4.9 和 4.10 给出下界例。TrureTuring 的互补游走定理回答猜想 4.13。",
+      "motivation": "原论文构造了需要至少 k + 2 刀的项链。本问考察这道上界能否保证一条独立于珠子估值的公平翻转序列。",
+      "statement": "对每条恰有 $k$ 种颜色、每种颜色的珠子数均为偶数的有限开口项链 $N$，是否存在一个由公平二分组成的翻转序列，使其中每次二分至多切 $k+2$ 刀？序列从某个公平二分 $(A,B)$ 开始，以 $(B,A)$ 结束。每一步交换分属两份的两颗同色珠子，且每颗珠子在整个序列中恰好换边一次。等价地，每条这样的项链是否都满足 $\\operatorname{cut}(N)\\leq k+2$？",
+      "title": "Alon、Grabarz、Grytczuk 与 Więcławska 关于公平二分翻转序列的 k+2 刀问题（问题 4.11 第一问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-170932-2550-AlonEtAlQuestion411NecklaceFlippingKPlusTwo",
+  "review_scope": {
+    "boundary_cases": "The empty necklace has one row with zero cuts. Nonempty necklaces with one colour and necklaces whose colours occur exactly twice remain in scope. Both endpoints are included.",
+    "correspondence": {
+      "conclusion": "There exists a schedule of same-colour exchanges between the shares, flipping each bead once, whose fair rows all have at most k + 2 cuts.",
+      "correspondence": "A flipping sequence supplies the ordered pairs and their initial sides, which give exactly the Lean bijection. Conversely that bijection gives the initial bisection and the exchanges in order. Each same-colour pair balances every row. The filtered adjacent gaps count exactly the cuts of each row.",
+      "definitions": "Definition 1.1 counts consecutive beads assigned to different bundles. Section 4.1 defines a flipping sequence. Section 4.3 defines cut(N) by minimizing a common cut bound over fair flipping sequences.",
+      "hypotheses": "Beads form a finite open necklace with k represented colours. Each colour occurs an even number of times so the total length is even.",
+      "reviewer": "site-review-aJ5gOs2jXk3Hdr9VmDLz9qir-1UEGgZxbbbZIDqM3dA",
+      "scope": "This formalizes the fixed bound in the first part of Question 4.11. The second part quantifies over an absolute overhead. Conjecture 4.13 concerns complement walks with budget k + 1. The other questions in §6 consider valuations, more thieves, or algorithms.",
+      "source_statement": "Question 4.11 first part, §4.6 p. 15 of arXiv:2612.09956v1, asks whether cut(N) is at most k + 2 for every necklace with k colours."
+    },
+    "dependencies": "The source definitions are Definition 1.1 and §§4.1 and 4.3. The Lean target uses finite sets, finite index types, Boolean negation and arithmetic. The pinned TrureTuring walk result is related literature beyond the definition of this target.",
+    "domains": "The positions use Fin (2 * m) with its usual order, present colours use Fin k, sides use Bool and the exchange steps and rows use Fin m and Fin (m + 1), respectively.",
+    "nonvacuity": "Every admissible necklace has same-colour matchings because each fibre is even. The extra constraint is that a single choice of order and initial sides meets the budget throughout. The ten-bead necklace of Proposition 4.9 requires all four permitted cuts.",
+    "preparer": "site-publication-1a0046de3d8430eb10f731f89efb9c863e998ba3",
+    "reviewer": "site-review-aJ5gOs2jXk3Hdr9VmDLz9qir-1UEGgZxbbbZIDqM3dA",
+    "source_sha256": "b52d2cf7e705b9f43079a838cf473b66d9d7875fee335ed1f23e1fd888149007",
+    "target_digest": "d923de48f7ef4a4d3f940e73bc584281061eb5dea92abfb7cc9509045e236905"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Zuzanna Grabarz",
+      "Jarosław Grytczuk",
+      "Marta Więcławska"
+    ],
+    "locator": "Question 4.11, first question (§4.6, printed and PDF p. 15)",
+    "path": "README.md",
+    "prior_credit": "Alon, Grabarz, Grytczuk and Więcławska give flipping sequences with at most two cuts for one colour (Corollary 4.2) and at most k+1 cuts when each colour occurs exactly twice (Theorem 4.7). Propositions 4.9–4.10 give necklaces requiring at least k+2 cuts for every k ≥ 2. Section 4.6 reports finite experiments. TrureTuring proves the related walk statement of Conjecture 4.13, where a bead may be exchanged repeatedly. A general resolution of the first question was not identified in the sources checked.",
+    "revision": "1a0046de3d8430eb10f731f89efb9c863e998ba3",
+    "sha256": "b52d2cf7e705b9f43079a838cf473b66d9d7875fee335ed1f23e1fd888149007"
+  },
+  "source_digest": "b52d2cf7e705b9f43079a838cf473b66d9d7875fee335ed1f23e1fd888149007",
+  "sources": {
+    "README.md": {
+      "sha256": "b52d2cf7e705b9f43079a838cf473b66d9d7875fee335ed1f23e1fd888149007"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Nat.Even\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Fintype.Basic\n\n/-- The side of a bead after `t` exchanges in the ordered matching. -/\ndef necklaceFlippingSide {m : ℕ} (schedule : Fin m × Bool ≃ Fin (2 * m))\n    (t : Fin (m + 1)) (bead : Fin (2 * m)) : Bool :=\n  let (step, initialSide) := schedule.symm bead\n  if step.val < t.val then !initialSide else initialSide\n\n/-- Count changes of side between consecutive beads of the open necklace. -/\ndef necklaceFlippingCutCount {n : ℕ} (side : Fin n → Bool) : ℕ :=\n  (Finset.univ.filter fun gap : Fin (n - 1) =>\n    side ⟨gap.val, by omega⟩ ≠ side ⟨gap.val + 1, by omega⟩).card\n\n/-- Alon–Grabarz–Grytczuk–Więcławska, Question 4.11, first question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k m : ℕ) (colour : Fin (2 * m) → Fin k),\n    Function.Surjective colour →\n    (∀ c : Fin k, Even ((Finset.univ.filter fun bead => colour bead = c).card)) →\n    ∃ schedule : Fin m × Bool ≃ Fin (2 * m),\n      (∀ step : Fin m, colour (schedule (step, false)) = colour (schedule (step, true))) ∧\n      ∀ t : Fin (m + 1), necklaceFlippingCutCount (necklaceFlippingSide schedule t) ≤ k + 2\n",
+    "state": "preparing",
+    "target_digest": "d923de48f7ef4a4d3f940e73bc584281061eb5dea92abfb7cc9509045e236905"
+  },
+  "target_id": "proposition"
+}
